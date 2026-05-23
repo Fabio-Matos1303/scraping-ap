@@ -1,0 +1,25 @@
+2026-05-23 12:00:05,459 [INFO] httpx: HTTP Request: GET https://www.chavesnamao.com.br/apartamentos-para-alugar/ba-salvador/?filtro=pmax:2000,cnd:true "HTTP/1.1 200 OK"
+2026-05-23 12:00:07,558 [INFO] src.scrapers.chavesnamao: Chaves na Mão: 15 listings
+2026-05-23 12:00:07,665 [INFO] src.services.scrape_service: Site chavesnamao done: {'site': 'chavesnamao', 'scraped': 15, 'saved': 14, 'notified': 0, 'skipped_price': 1, 'marked_unavailable': 0}
+2026-05-23 12:00:07,929 [INFO] httpx: HTTP Request: GET https://www.quintoandar.com.br/alugar/imovel/salvador-ba-brasil/de-500-a-2000-reais/apartamento "HTTP/1.1 200 OK"
+2026-05-23 12:00:07,969 [INFO] src.scrapers.quintoandar: QuintoAndar: 12 listings
+2026-05-23 12:00:08,063 [INFO] src.services.scrape_service: Site quintoandar done: {'site': 'quintoandar', 'scraped': 12, 'saved': 12, 'notified': 0, 'skipped_price': 0, 'marked_unavailable': 0}
+2026-05-23 12:02:51,362 [INFO] src.scrapers.netimoveis: Netimóveis: 14 listings
+2026-05-23 12:03:15,321 [INFO] httpx: HTTP Request: GET http://localhost:8081/group/fetchAllGroups/imoveis-salvador?getParticipants=false "HTTP/1.1 200 OK"
+2026-05-23 12:03:15,323 [INFO] src.clients.evolution_api: WhatsApp grupo 'Novo Ninho' -> 120363426587706824@g.us
+2026-05-23 12:03:17,647 [INFO] httpx: HTTP Request: POST http://localhost:8081/message/sendText/imoveis-salvador "HTTP/1.1 201 Created"
+2026-05-23 12:03:17,648 [INFO] src.clients.evolution_api: WhatsApp message sent to 120363426587706824@g.us
+2026-05-23 12:03:17,667 [INFO] src.services.scrape_service: Site netimoveis done: {'site': 'netimoveis', 'scraped': 14, 'saved': 14, 'notified': 1, 'skipped_price': 0, 'marked_unavailable': 0}
+2026-05-23 12:03:31,091 [INFO] src.scrapers.olx: OLX: 50 listings
+2026-05-23 12:03:31,355 [INFO] src.services.scrape_service: Site olx done: {'site': 'olx', 'scraped': 50, 'saved': 47, 'notified': 0, 'skipped_price': 3, 'marked_unavailable': 0}
+2026-05-23 12:03:46,356 [INFO] src.scrapers.zapimoveis: Zap Imóveis: 9 listings
+2026-05-23 12:03:47,214 [INFO] httpx: HTTP Request: POST http://localhost:8081/message/sendText/imoveis-salvador "HTTP/1.1 201 Created"
+2026-05-23 12:03:47,214 [INFO] src.clients.evolution_api: WhatsApp message sent to 120363426587706824@g.us
+2026-05-23 12:03:47,902 [INFO] httpx: HTTP Request: POST http://localhost:8081/message/sendText/imoveis-salvador "HTTP/1.1 201 Created"
+2026-05-23 12:03:47,902 [INFO] src.clients.evolution_api: WhatsApp message sent to 120363426587706824@g.us
+2026-05-23 12:03:47,914 [INFO] src.services.scrape_service: Site zapimoveis done: {'site': 'zapimoveis', 'scraped': 9, 'saved': 9, 'notified': 2, 'skipped_price': 0, 'marked_unavailable': 0}
+{'site': 'chavesnamao', 'scraped': 15, 'saved': 14, 'notified': 0, 'skipped_price': 1, 'marked_unavailable': 0}
+{'site': 'quintoandar', 'scraped': 12, 'saved': 12, 'notified': 0, 'skipped_price': 0, 'marked_unavailable': 0}
+{'site': 'netimoveis', 'scraped': 14, 'saved': 14, 'notified': 1, 'skipped_price': 0, 'marked_unavailable': 0}
+{'site': 'olx', 'scraped': 50, 'saved': 47, 'notified': 0, 'skipped_price': 3, 'marked_unavailable': 0}
+{'site': 'zapimoveis', 'scraped': 9, 'saved': 9, 'notified': 2, 'skipped_price': 0, 'marked_unavailable': 0}

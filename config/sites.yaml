@@ -1,0 +1,32 @@
+sites:
+  chavesnamao:
+    name: Chaves na Mão
+    url: https://www.chavesnamao.com.br/apartamentos-para-alugar/ba-salvador/?filtro=pmax:2000,cnd:true
+    engine: http
+    pagination_param: pagina
+    max_pages: 1
+
+  quintoandar:
+    name: QuintoAndar
+    url: https://www.quintoandar.com.br/alugar/imovel/salvador-ba-brasil/de-500-a-2000-reais/apartamento
+    engine: http
+    max_pages: 1
+
+  netimoveis:
+    name: Netimóveis
+    url: https://www.netimoveis.com/locacao/bahia/salvador/apartamento?tipo=apartamento&transacao=locacao&localizacao=BR-BA-salvador---&valorMax=2000
+    engine: playwright
+    pagination_param: pagina
+    max_pages: 10
+
+  olx:
+    name: OLX
+    url: https://www.olx.com.br/imoveis/aluguel/estado-ba?pe=2000&q=aluguel%20salvador
+    engine: playwright
+    max_pages: 5
+
+  zapimoveis:
+    name: Zap Imóveis
+    url: https://www.zapimoveis.com.br/aluguel/apartamentos/ba+salvador/?onde=%2CBahia%2CSalvador%2C%2C%2C%2C%2Ccity%2CBR%3EBahia%3ENULL%3ESalvador%2C-12.977733%2C-38.501648%2C&tipos=apartamento_residencial&precoMaximo=2000
+    engine: playwright
+    max_pages: 5
