@@ -21,13 +21,23 @@ class ScrapeService:
         self._notifier = NotificationService()
         self._settings = get_settings()
 
-    def run_site(self, site_id: str, dry_run: bool = False) -> dict:
+    def run_site(
+        self,
+        site_id: str,
+        dry_run: bool = False,
+        *,
+        notify_start: bool = False,
+        notify_summary: bool = False,
+    ) -> dict:
         """
         Scrape a single site and process all listings.
 
         Returns:
             Summary dict with counts.
         """
+        if notify_start and not dry_run:
+            self._notifier.notify_scrape_started([site_id])
+
         scraper = get_scraper(site_id)
         repo = ListingRepository()
 
@@ -37,6 +47,9 @@ class ScrapeService:
             logger.error("Scraper %s failed: %s", site_id, exc)
             repo.close()
             return {"site": site_id, "error": str(exc), "scraped": 0}
+
+        if len(raw_listings) == 0 and not dry_run:
+            self._notifier.notify_no_listings(site_id)
 
         seen_ids: set[str] = set()
         stats = {
@@ -72,14 +85,20 @@ class ScrapeService:
         repo.close()
 
         logger.info("Site %s done: %s", site_id, stats)
+        if notify_summary and not dry_run:
+            self._notifier.notify_scrape_finished([stats])
         return stats
 
     def run_all(self, site_ids: list[str] | None = None, dry_run: bool = False) -> list[dict]:
         """Run scrapers for all or selected sites."""
         targets = site_ids or list(SCRAPERS.keys())
+        if not dry_run:
+            self._notifier.notify_scrape_started(targets)
         results = []
         for site_id in targets:
             results.append(self.run_site(site_id, dry_run=dry_run))
+        if not dry_run:
+            self._notifier.notify_scrape_finished(results)
         return results
 
     def process_listings(

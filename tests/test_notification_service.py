@@ -34,3 +34,40 @@ def test_standard_message_format() -> None:
     message = NotificationService().format_message(record)
     assert "Novo imóvel" in message
     assert "⭐" not in message
+
+
+def test_scrape_started_single_site() -> None:
+    message = NotificationService().format_scrape_started(["chavesnamao"])
+    assert "Busca iniciada" in message
+    assert "Chaves na Mão" in message
+
+
+def test_scrape_started_multiple_sites() -> None:
+    message = NotificationService().format_scrape_started(
+        ["chavesnamao", "olx"]
+    )
+    assert "Consultando 2 portais" in message
+    assert "Chaves na Mão" in message
+    assert "OLX" in message
+
+
+def test_no_listings_message() -> None:
+    message = NotificationService().format_no_listings("quintoandar")
+    assert "QuintoAndar" in message
+    assert "nenhum imóvel encontrado" in message.lower()
+
+
+def test_scrape_summary_message() -> None:
+    message = NotificationService().format_scrape_summary(
+        [
+            {"site": "olx", "scraped": 50, "saved": 47, "notified": 0},
+            {"site": "zapimoveis", "scraped": 9, "saved": 9, "notified": 1},
+            {"site": "quintoandar", "error": "timeout"},
+        ]
+    )
+    assert "Busca concluída" in message
+    assert "OLX" in message
+    assert "0 novos" in message
+    assert "1 novo" in message
+    assert "falhou" in message
+    assert "Novos anúncios nesta rodada: 1" in message

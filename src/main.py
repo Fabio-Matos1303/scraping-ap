@@ -24,7 +24,14 @@ def cmd_scrape(args: argparse.Namespace) -> int:
     """Run scraping for one or all sites."""
     service = ScrapeService()
     if args.site:
-        results = [service.run_site(args.site, dry_run=args.dry_run)]
+        results = [
+            service.run_site(
+                args.site,
+                dry_run=args.dry_run,
+                notify_start=True,
+                notify_summary=True,
+            )
+        ]
     else:
         results = service.run_all(dry_run=args.dry_run)
 
