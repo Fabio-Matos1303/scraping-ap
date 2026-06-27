@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     scrape_delay_seconds: float = 2.0
     max_pages_per_site: int = 10
     playwright_headless: bool = True
-    max_rent_price: float = 2000.0
+    max_rent_price: float = 2100.0
     unavailable_after_misses: int = 3
 
     @property

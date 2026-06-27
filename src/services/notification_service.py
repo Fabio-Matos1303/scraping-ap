@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 
 from src.clients.evolution_api import EvolutionApiClient
 from src.config.loader import load_sites_config
+from src.config.settings import get_settings
 from src.db.models import ListingRecord
 from src.db.repository import UpsertResult
 
@@ -104,10 +105,12 @@ class NotificationService:
     def format_no_listings(self, site_id: str) -> str:
         """Build WhatsApp message when a site returns zero listings."""
         name = site_display_name(site_id)
+        limit = get_settings().max_rent_price
+        price_str = f"R$ {limit:,.0f}".replace(",", ".")
         return (
             f"ℹ️ {name}: nenhum imóvel encontrado nesta rodada.\n\n"
             "Pode ser instabilidade do site, mudança de layout ou "
-            "ausência de anúncios no filtro (≤ R$ 2.000, Salvador)."
+            f"ausência de anúncios no filtro (≤ {price_str}, Salvador)."
         )
 
     def format_scrape_summary(self, results: list[dict]) -> str:
